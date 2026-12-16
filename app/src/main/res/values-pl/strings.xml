@@ -112,9 +112,8 @@
     <!-- Support Activity -->
     <string name="supportDeveloper">Wspieraj twórcę</string>
     <string name="inAppPurchases">Zakupy w aplikacji</string>
-    <string name="donationMethods">Metody wsparcia</string>
-    <string name="kofiDescription">Postaw mi kawę na Ko-Fi</string>
-    <string name="ratingAppDescription">Oceń nas na 5 gwiazdek w Google Play</string>
+    <string name="otherSupportMethods">Inne sposoby wsparcia</string>
+    <string name="ratingAppDescription">Oceń nas w Google Play</string>
     <string name="contactDeveloper">Skontaktuj się z twórcą</string>
     <string name="inAppPurchasesDescription">Wspieraj rozwój aplikacji poprzez zakupy w aplikacji</string>
     <string name="viewDonationProducts">Zobacz opcje wsparcia</string>
