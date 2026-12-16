@@ -4,10 +4,63 @@ on:
   push:
     tags:
       - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+# Publishing a release in the web UI may emit both a tag push and a release event.
+# Serialize all runs for that tag, then check for the completed release before building.
+concurrency:
+  group: mynotes-release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
+  release-state:
+    name: Check whether this tag has already been published
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      complete: ${{ steps.check.outputs.complete }}
+    steps:
+      - name: Check release assets
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$GITHUB_REF_TYPE" == "tag" ]]
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+          error_file=$(mktemp)
+          trap 'rm -f "$error_file"' EXIT
+          if release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" 2>"$error_file"); then
+            complete=$(jq -r \
+              --arg apk "MyNotes-$GITHUB_REF_NAME.apk" \
+              --arg aab "MyNotes-$GITHUB_REF_NAME.aab" '
+              if (.assets | type) != "array" then error("Invalid release response")
+              else
+                (.draft == false and .prerelease == false)
+                and ([.assets[] | select(.state == "uploaded" and .size > 0) | .name]
+                     | (index($apk) != null and index($aab) != null))
+              end
+            ' <<< "$release")
+          elif grep -Fq "HTTP 404" "$error_file"; then
+            complete=false
+          else
+            cat "$error_file" >&2
+            exit 1
+          fi
+
+          [[ "$complete" == true || "$complete" == false ]]
+          echo "complete=$complete" >> "$GITHUB_OUTPUT"
+          if [[ "$complete" == true ]]; then
+            echo "Both release assets already exist. Skipping the duplicate publishing run."
+          fi
+
   release:
     name: Build signed APK/AAB & publish
+    needs: release-state
+    if: needs.release-state.outputs.complete == 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -177,9 +230,12 @@ jobs:
           status: completed
           whatsNewDirectory: distribution/whatsnew
 
-      - name: Create GitHub Release
+      - name: Create or finalize GitHub Release
         uses: ncipollo/release-action@v1
         with:
+          # A release created through the UI may already exist for this tag.
+          allowUpdates: true
+          prerelease: false
           tag: ${{ github.ref_name }}
           name: "MyNotes ${{ github.ref_name }}"
           body: ${{ steps.notes.outputs.notes }}

@@ -1,0 +1,62 @@
+name: Start release from the web
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag matching app/build.gradle (e.g. v2.7.58)'
+        required: true
+        type: string
+
+concurrency:
+  group: mynotes-start-release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  start:
+    name: Validate version, create tag and dispatch signed release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate release request
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: |
+          # Do not sign/publish from a feature branch or from an outdated master commit.
+          [[ "$GITHUB_REF" == "refs/heads/master" ]]
+          git fetch origin master --no-tags
+          [[ "$GITHUB_SHA" == "$(git rev-parse FETCH_HEAD)" ]]
+
+          VERSION_CODE=$(sed -nE 's/^def appVersionCode = ([0-9]+)$/\1/p' app/build.gradle)
+          VERSION_TEMPLATE=$(sed -nE 's/^def appVersionName = "([^"]+)"$/\1/p' app/build.gradle)
+          VERSION=${VERSION_TEMPLATE//\$\{appVersionCode\}/$VERSION_CODE}
+          [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]
+          [[ "$REQUESTED_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$REQUESTED_TAG" == "v$VERSION" ]]
+          grep -Fq "## [$VERSION]" CHANGELOG.md
+
+      - name: Create tag and start release on its tag ref
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag_ref="refs/tags/$REQUESTED_TAG"
+          if git show-ref --verify --quiet "$tag_ref"; then
+            # Never move an existing release tag.
+            [[ "$(git rev-parse "$tag_ref^{commit}")" == "$GITHUB_SHA" ]]
+          else
+            git tag "$REQUESTED_TAG" "$GITHUB_SHA"
+            git push origin "$tag_ref"
+          fi
+
+          # A tag pushed by GITHUB_TOKEN does not trigger another push workflow.
+          # Explicit dispatch does, and the release still runs on the tag ref,
+          # preserving the tag-based signing and Google Cloud OIDC flow.
+          gh workflow run ci-cd.yml --repo "$GITHUB_REPOSITORY" --ref "$REQUESTED_TAG"
