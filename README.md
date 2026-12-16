@@ -102,6 +102,21 @@ on the device.
 - **pre-commit** — runs `spotlessCheck` (~15s). Fails fast on format violations.
 - **pre-push** — runs `lintDebug` (~2–3 min). Skip with `SKIP_LINT=1 git push`.
 
+## Releasing
+
+- From a terminal, push a version tag matching `app/build.gradle` (for example, `v2.7.58`).
+- From GitHub, open **Actions → Start release from the web → Run workflow**, choose
+  `master`, and enter the matching version tag. The workflow creates the tag if needed and
+  dispatches the signed release workflow on that tag. Existing tags are never moved.
+- Alternatively, publish a release for the matching tag in the Releases UI; CI finalizes it
+  with the signed APK/AAB and changelog. The signed release workflow skips a repeat run
+  when both final release assets are already published.
+
+The release workflow runs the safety gate and uploads the AAB to Google Play **closed
+testing** before publishing the signed APK/AAB to GitHub. Promote the tested build to production
+from Play Console. If a run fails after uploading to Google Play but before publishing the
+GitHub assets, check the existing closed-testing release before rerunning the upload step.
+
 ## Contribution
 
 Found a bug or have an idea? Open a new [Issue](https://github.com/pasichDev/MyNotes/issues).  
