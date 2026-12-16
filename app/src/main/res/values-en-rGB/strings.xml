@@ -122,9 +122,8 @@
     <!-- Support Activity -->
     <string name="supportDeveloper">Support developer</string>
     <string name="inAppPurchases">In-app purchases</string>
-    <string name="donationMethods">Donation methods</string>
-    <string name="kofiDescription">Buy me a coffee on Ko-Fi</string>
-    <string name="ratingAppDescription">Rate us 5 stars on Google Play</string>
+    <string name="otherSupportMethods">Other ways to support</string>
+    <string name="ratingAppDescription">Rate us on Google Play</string>
     <string name="contactDeveloper">Contact developer</string>
     <string name="inAppPurchasesDescription">Support the app by using in-app purchases</string>
     <string name="viewDonationProducts">View support options</string>

@@ -108,9 +108,8 @@
     <!-- Support Activity -->
     <string name="supportDeveloper">Підтримати розробника</string>
     <string name="inAppPurchases">Покупки в додатку</string>
-    <string name="donationMethods">Способи підтримки</string>
-    <string name="kofiDescription">Частуйте мене кавою на Ko-Fi</string>
-    <string name="ratingAppDescription">Поставте нам 5 зірок в Google Play</string>
+    <string name="otherSupportMethods">Інші способи підтримки</string>
+    <string name="ratingAppDescription">Оцініть нас у Google Play</string>
     <string name="contactDeveloper">Зв\'язатися з розробником</string>
     <string name="inAppPurchasesDescription">Підтримайте розробку додатку через внутрішні покупки</string>
     <string name="viewDonationProducts">Переглянути варіанти підтримки</string>

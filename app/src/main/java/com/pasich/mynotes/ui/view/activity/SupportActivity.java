@@ -206,10 +206,6 @@ public class SupportActivity extends BaseActivity implements BillingManager.Bill
         }
     }
 
-    public void sendKoFi() {
-        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/pasichdev")));
-    }
-
     public void openPlayStore() {
         final Intent rateAppIntent =
                 new Intent(

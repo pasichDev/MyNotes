@@ -94,7 +94,7 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Donation methods -->
+                <!-- Other ways to support -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -110,7 +110,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
 
-                        <!-- Header for donation methods -->
+                        <!-- Header for other ways to support -->
                         <LinearLayout
                             android:id="@+id/donation_header"
                             android:layout_width="match_parent"
@@ -127,7 +127,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/railway_medium"
-                                android:text="@string/donationMethods"
+                                android:text="@string/otherSupportMethods"
                                 android:textColor="?attr/colorOnSurface"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
@@ -141,7 +141,7 @@
                                 app:tint="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
 
-                        <!-- Donation content (expandable) -->
+                        <!-- Other support content (expandable) -->
                         <LinearLayout
                             android:id="@+id/donation_content"
                             android:layout_width="match_parent"
@@ -153,7 +153,7 @@
                                 android:id="@+id/rate_app"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="8dp"
+                                android:layout_marginBottom="16dp"
                                 android:layout_marginStart="16dp"
                                 android:layout_marginEnd="16dp"
                                 android:background="?android:attr/selectableItemBackground"
@@ -189,58 +189,6 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:text="@string/ratingAppDescription"
-                                        android:textColor="?attr/colorOnSurfaceVariant"
-                                        android:textSize="14sp" />
-                                </LinearLayout>
-
-                                <ImageView
-                                    android:layout_width="16dp"
-                                    android:layout_height="16dp"
-                                    android:layout_gravity="center_vertical"
-                                    android:src="@drawable/ic_arrow_forward"
-                                    app:tint="?attr/colorOutline" />
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/kofi"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginBottom="16dp"
-                                android:layout_marginStart="16dp"
-                                android:layout_marginEnd="16dp"
-                                android:background="?android:attr/selectableItemBackground"
-                                android:onClick="@{()-> activity.sendKoFi()}"
-                                android:orientation="horizontal"
-                                android:padding="16dp">
-
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:layout_gravity="center_vertical"
-                                    android:layout_marginEnd="16dp"
-                                    android:contentDescription="Ko-Fi"
-                                    android:src="@drawable/ic_glass_off_coffee"
-                                    app:tint="?attr/colorPrimary" />
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="@font/railway_medium"
-                                        android:text="Ko-Fi"
-                                        android:textColor="?attr/colorOnSurface"
-                                        android:textSize="16sp"
-                                        android:textStyle="bold" />
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/kofiDescription"
                                         android:textColor="?attr/colorOnSurfaceVariant"
                                         android:textSize="14sp" />
                                 </LinearLayout>

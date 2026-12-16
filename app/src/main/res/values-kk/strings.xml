@@ -109,9 +109,8 @@
     <!-- Support Activity -->
     <string name="supportDeveloper">Әзірлеушіні қолдау</string>
     <string name="inAppPurchases">Қолданба ішіндегі сатып алулар</string>
-    <string name="donationMethods">Қолдау көрсету әдістері</string>
-    <string name="kofiDescription">Ko-Fi-да маған кофе сыйлаңыз</string>
-    <string name="ratingAppDescription">Google Play-де бізге 5 жұлдыз қойыңыз</string>
+    <string name="otherSupportMethods">Қолдау көрсетудің басқа жолдары</string>
+    <string name="ratingAppDescription">Google Play-де бізді бағалаңыз</string>
     <string name="contactDeveloper">Әзірлеушіге хабарласу</string>
     <string name="inAppPurchasesDescription">Қолданба ішіндегі сатып алулар арқылы қолданба дамуын қолдаңыз</string>
     <string name="viewDonationProducts">Қолдау көрсету нұсқаларын көру</string>

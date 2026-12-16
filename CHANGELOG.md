@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [2.7.58] - 16.12.2026
+
+**Fixes**
+
+- Removed the external donation link. In-app support remains available through Google
+  Play Billing, along with ratings and developer contact options.
+
 ## [2.7.57] - 13.11.2026
 
 **Improvements**
